@@ -83,3 +83,24 @@
 .product-card__favorite:hover svg {
   color: var(--color-danger);
 }
+
+.product-card__basket {
+  margin: 0 16px 16px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: var(--radius-card);
+  background-color: var(--color-primary);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.product-card__basket:hover {
+  filter: brightness(1.1);
+}
+
+.product-card__basket:active {
+  transform: scale(0.98);
+}
