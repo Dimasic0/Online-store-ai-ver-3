@@ -10,7 +10,7 @@ function CatalogPage() {
         <ul className="catalog-page__list">
           {products.map((product) => (
             <li key={product.id} className="catalog-page__item">
-              <ProductCard product={product} />
+              <ProductCard {...product} />
             </li>
           ))}
         </ul>
