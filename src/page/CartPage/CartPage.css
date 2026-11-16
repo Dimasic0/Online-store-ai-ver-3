@@ -1,3 +1,125 @@
 .cart-page {
   padding: 40px 20px;
 }
+
+.cart-page__title {
+  margin: 0 0 24px;
+}
+
+.cart-page__status {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 1.1rem;
+}
+
+.cart-page__status--error {
+  margin-bottom: 16px;
+  color: var(--color-danger);
+}
+
+.cart-page__table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.cart-page__table th {
+  padding: 14px 16px;
+  border-bottom: 2px solid var(--color-border);
+  background-color: var(--color-page);
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.cart-page__table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cart-page__table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.cart-page__cell {
+  vertical-align: middle;
+}
+
+.cart-page__cell--sum {
+  font-weight: 600;
+}
+
+.cart-page__quantity {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cart-page__quantity-button {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cart-page__quantity-button:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.cart-page__quantity-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.cart-page__quantity-value {
+  min-width: 24px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.cart-page__delete {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-danger);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.cart-page__delete:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.cart-page__delete:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.cart-page__total {
+  margin: 24px 0 0;
+  text-align: right;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
