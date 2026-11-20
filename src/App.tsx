@@ -1,16 +1,13 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
 import Pages from './pages'
-import { fetchCartItems } from './utils/cartApi'
-import { getCartId } from './utils/cartId'
+import { getCartItems } from './utils/cartApi'
 import './App.css'
 
 function App() {
-  const cartId = getCartId()
-
   const { data: cartItems } = useQuery({
-    queryKey: ['cart', cartId],
-    queryFn: () => fetchCartItems(cartId),
+    queryKey: ['cart'],
+    queryFn: getCartItems,
   })
 
   const totalQuantity = cartItems?.reduce((sum, item) => sum + item.quantity, 0) ?? 0

@@ -1,9 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
-import { deleteCartItem, fetchCartItems, updateQuantity } from '../../utils/cartApi'
-import { getCartId } from '../../utils/cartId'
+import { deleteCartItem, getCartItems, updateQuantity } from '../../utils/cartApi'
 import { formatPrice } from '../../utils/formatPrice'
-import { fetchProducts } from '../../utils/productsApi'
+import { getProducts } from '../../utils/productsApi'
 import './CartPage.css'
 
 interface CartRow {
@@ -18,18 +17,17 @@ interface CartRow {
 
 function CartPage() {
   const queryClient = useQueryClient()
-  const cartId = getCartId()
 
   const productsQuery = useQuery({
     queryKey: ['products'],
-    queryFn: fetchProducts,
+    queryFn: getProducts,
   })
 
   const cartQuery = useQuery({
-    queryKey: ['cart', cartId],
-    queryFn: () => fetchCartItems(cartId),
+    queryKey: ['cart'],
+    queryFn: getCartItems,
   })
-
+  console.log('cartQuery.data=', cartQuery.data);
   const changeQuantity = useMutation({
     mutationFn: ({ id, quantity }: { id: number; quantity: number }) =>
       updateQuantity(id, quantity),
@@ -51,7 +49,7 @@ function CartPage() {
   const hasError = productsQuery.isError || cartQuery.isError
 
   const rows = (cartQuery.data ?? []).map((item): CartRow | null => {
-    const product = productsQuery.data?.find((p) => p.id === item.product_id)
+    const product = productsQuery.data?.find((p) => p.id === item.id)
     return product ? { id: item.id, quantity: item.quantity, product } : null
   }).filter((row): row is CartRow => row !== null)
 

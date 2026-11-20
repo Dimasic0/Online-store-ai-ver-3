@@ -2,25 +2,21 @@ import api, { toApiError } from './apiClient'
 
 export interface CartItem {
   id: number
-  cart_id: string
-  product_id: number
   quantity: number
 }
 
-export async function fetchCartItems(cartId: string): Promise<CartItem[]> {
+export async function getCartItems(): Promise<CartItem[]> {
   try {
-    const { data } = await api.get<CartItem[]>('/api/cart-items', {
-      params: { cartId },
-    })
+    const { data } = await api.get<CartItem[]>('/api/cart-items')
     return data
   } catch (error) {
     throw toApiError(error)
   }
 }
 
-export async function addCartItem(cartId: string, productId: number): Promise<void> {
+export async function addCartItem(productId: number): Promise<void> {
   try {
-    await api.post('/api/cart-items', { cartId, productId })
+    await api.post('/api/cart-items', { productId })
   } catch (error) {
     throw toApiError(error)
   }

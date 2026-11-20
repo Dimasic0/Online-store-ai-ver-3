@@ -89,22 +89,16 @@ const server = createServer(async (req, res) => {
     }
 
     if (req.method === 'GET' && url.pathname === '/api/cart-items') {
-      const cartId = url.searchParams.get('cartId')
-      if (!cartId) {
-        sendJson(res, 400, { message: 'Обязателен параметр cartId' })
-        return
-      }
       const db = await readDb()
-      const items = db.cart_items.filter((item) => item.cart_id === cartId)
-      sendJson(res, 200, items)
+      sendJson(res, 200, db.cart_items)
       return
     }
 
     if (req.method === 'POST' && url.pathname === '/api/cart-items') {
       const body = await readJsonBody(req)
-      const { cartId, productId } = body
-      if (typeof cartId !== 'string' || !Number.isInteger(productId)) {
-        sendJson(res, 400, { message: 'Нужны поля cartId (string) и productId (number)' })
+      const { productId } = body
+      if (!Number.isInteger(productId)) {
+        sendJson(res, 400, { message: 'Нужно поле productId (number)' })
         return
       }
       const db = await readDb()
@@ -112,19 +106,11 @@ const server = createServer(async (req, res) => {
         sendJson(res, 400, { message: 'Товар не найден' })
         return
       }
-      const existing = db.cart_items.find(
-        (item) => item.cart_id === cartId && item.product_id === productId,
-      )
+      const existing = db.cart_items.find((item) => item.id === productId)
       if (existing) {
         existing.quantity += 1
       } else {
-        db.cart_items_seq += 1
-        db.cart_items.push({
-          id: db.cart_items_seq,
-          cart_id: cartId,
-          product_id: productId,
-          quantity: 1,
-        })
+        db.cart_items.push({ id: productId, quantity: 1 })
       }
       await writeDb(db)
       sendJson(res, 201, { ok: true })

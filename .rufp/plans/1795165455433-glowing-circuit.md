@@ -1,43 +1,29 @@
-# План: локальный сервер + перевод сайта с Supabase на него
+# План: корзина без лишних id — позиция = товар
 
-## Текущее состояние
-- Данные: Supabase (`src/utils/supabase.ts`), таблицы `products` и `cart_items`; API: `src/utils/productsApi.ts`, `src/utils/cartApi.ts`; идентификатор корзины — UUID в localStorage (`src/utils/cartId.ts`).
-- Клиент: React Query (`@tanstack/react-query`), страницы CatalogPage и CartPage. Внешний вид и логика страниц определены уже сейчас и не должны измениться.
-- В `.env` — `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` (использование прекратим; файл не удаляем — за пределами src).
-
-## Выбранный вариант (подтверждён пользователем)
-Node http без новых зависимостей; товары — сгенерированные тестовые (8–10 позиций) в JSON-файле на сервере.
+## Решение пользователя
+В позициях корзины оставить только `id` (совпадает с id товара) и `quantity`. Полей `id` позиции, `cart_id`, `product_id` больше нет. Корзина становится общей (однопользовательский локальный сервер) — внешний вид и функциональность сайта не меняются.
 
 ## Изменения
 
-### 1. Новый сервер `server/server.mjs` (+ `server/data/db.json`)
-- Чистый Node (`node:http`), порт 3001, без зависимостей.
-- JSON-файл `server/data/db.json` — хранилище: `products` (сгенерированные тестовые товары) и `cart_items` (создаётся/меняется запросами, id — автоинкремент). Запись атомарная (tmp + rename).
-- Роуты, повторяющие семантику Supabase-запросов:
-  - `GET /api/products` → массив Product;
-  - `GET /api/cart-items?cartId=...` → массив CartItem;
-  - `POST /api/cart-items` {cartId, productId, quantity:1}; если пара уже есть — quantity+1 (как в addCartItem);
-  - `PATCH /api/cart-items/:id` {quantity};
-  - `DELETE /api/cart-items/:id`.
-- CORS: разрешить `http://localhost:5173` (и dev-порт vite); JSON-body парсинг с лимитом; 404 на неизвестные пути; 400 на невалидный body. cartId для GET — обязательный query-параметр.
-- Адрес сервера задаётся через `VITE_API_URL` в `.env` (по умолчанию `http://localhost:3001` в коде).
+### 1. Сервер `server/server.mjs`
+- `GET /api/cart-items` — без параметра cartId, возвращает весь `cart_items`.
+- `POST /api/cart-items` — принимает `{ productId }`; если запись с `id === productId` есть → `quantity += 1`, иначе добавить `{ id: productId, quantity: 1 }` (проверка, что товар существует).
+- `PATCH /api/cart-items/:id` и `DELETE /api/cart-items/:id` — `:id` = id товара; искать по `item.id`.
+- Из db.json убрать `cart_items_seq`; migration: `cart_items` в файле заменить на пары `{id, quantity}` по текущим данным (id старой позиции → id товара; т.к. порядок добавления 1:1 совпадал, это 1↔1). Данные корзины сохранить: сейчас в корзине 9 шт. (наушники, клавиатура и т.д.).
+- CORS, лимиты, ошибки — без изменений.
 
-### 2. Переписать клиентские API (внутри `src/`)
-- `src/utils/productsApi.ts`: `fetchProducts()` через axios (`axios.get<Product[]>(...)`), тот же тип возврата `Promise<Product[]>`; ошибка ответа → `throw new Error(...)` (сообщения об ошибках на страницах сохранят вид).
-- `src/utils/cartApi.ts`: те же 4 функции с той же сигнатурой (fetchCartItems, addCartItem, updateQuantity, deleteCartItem, интерфейс CartItem) поверх REST-роутов, через axios (`axios.get/post/patch/delete`).
-- Зависимость axios: в AGENTS.md разрешена, но её нет в package.json → установить `npm install axios` (уточнение пользователя «используй axios» — согласие на установку).
-- Новый `src/utils/apiUrl.ts` (или константа в api-файлах): `import.meta.env.VITE_API_URL ?? 'http://localhost:3001'`.
-- `src/utils/supabase.ts` — больше не используется; клиентские файлы не должны его импортировать. Сам файл удалить нельзя (за пределами src? — нет, он в src) → удалить `src/utils/supabase.ts` и убрать упоминания VITE_SUPABASE_* из `src/vite-env.d.ts`, добавить `VITE_API_URL`.
-- Страницы, компоненты, стили — НЕ трогать (query-ключи, disabled-состояния, тексты останутся прежними).
+### 2. Клиент (минимальные правки)
+- `src/utils/cartApi.ts`: интерфейс `CartItem { id: number; quantity: number }`; `getCartItems()` без аргумента; `addCartItem(productId)` — только productId; `updateQuantity(id, quantity)` и `deleteCartItem(id)` — без изменений по сигнатуре.
+- `src/utils/cartId.ts` — больше не нужен для API: удалить вызовы `getCartId()` из `App.tsx`, `CartPage.tsx`, `ProductCard.tsx`; ключи запросов сделать `['cart']` (единый ключ — invalidateQueries уже использует `['cart']`). Файл `cartId.ts` удалить (генерация UUID больше не нужна).
+- `App.tsx`: `useQuery({queryKey:['cart'], queryFn: getCartItems})`, убрать cartId.
+- `CartPage.tsx`: `queryKey:['cart']`, `queryFn: getCartItems`; строки собираются по `row.id === item.id`; `updateQuantity/deleteCartItem(item.id)` — как раньше.
+- `ProductCard.tsx`: `queryKey:['cart']`, `queryFn: getCartItems`; `quantityInCart` ищем по `item.id === id`; `addCartItem(id)`.
+- Внешний вид, тексты, поведение страниц — без изменений.
 
-### 3. Скрипты и зависимости
-- `package.json`: `"server": "node server/server.mjs"` + зависимость axios (установка после подтверждения выше).
+### 3. Не трогать
+`productsApi.ts`, `apiClient.ts`, страницы/CSS кроме перечисленных строк, package.json, .env.
 
 ## Проверка
-1. `npm run lint` и `npm run build` — без ошибок.
-2. Запуск: `npm run server` (фон) + `npm run dev`.
-3. Проверка через браузер (RUFP browser tools): каталог отображает товары, кнопка добавления создаёт позицию в корзине, CartPage: изменение количества ±, удаление, итог пересчитывается; данные сохраняются после перезагрузки страницы (JSON-файл).
-4. Внешний вид — по скриншоту совпадает с прежним (маршруты и разметка не менялись).
-
-## Отчёт пользователю
-После выполнения — отчёт: что сделано, файлы, как запускать, и какие данные не хватили (фактические данные Supabase для переноса реальных товаров; подтверждение, что реальные данные не нужны).
+1. Перезапустить `npm run server` (порт 3001) и `npm run dev`.
+2. `npm run lint` и `npm run build` — без ошибок.
+3. Браузер: каталог показывает 10 товаров; корзина после миграции содержит прежние 9 шт.; «+»/«−» на странице корзины меняют количество; удаление работает; кнопка карточки показывает «В корзине N шт.» и добавляет +1; после перезагрузки корзина сохранена.

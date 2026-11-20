@@ -73,23 +73,16 @@
   ],
   "cart_items": [
     {
+      "id": 1,
+      "quantity": 5
+    },
+    {
       "id": 2,
-      "cart_id": "387ce859-8f6c-4fc8-b382-ab35ba28e93f",
-      "product_id": 2,
-      "quantity": 1
+      "quantity": 3
     },
     {
       "id": 3,
-      "cart_id": "11ec4f0a-c0a5-419e-a2bb-fd56414a8b06",
-      "product_id": 2,
       "quantity": 4
-    },
-    {
-      "id": 4,
-      "cart_id": "11ec4f0a-c0a5-419e-a2bb-fd56414a8b06",
-      "product_id": 3,
-      "quantity": 7
     }
-  ],
-  "cart_items_seq": 4
+  ]
 }
