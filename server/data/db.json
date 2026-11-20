@@ -1,0 +1,95 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "title": "Наушники беспроводные SoundMax Pro",
+      "price": 7990,
+      "description": "Полноразмерные наушники с активным шумоподавлением и 30 часами автономной работы.",
+      "image": "https://placehold.co/600x400/2c3e50/ffffff?text=SoundMax+Pro"
+    },
+    {
+      "id": 2,
+      "title": "Клавиатура механическая TypeMaster K87",
+      "price": 5490,
+      "description": "Компактная механическая клавиатура 87 клавиш, свитчи с тактильным откликом, подсветка.",
+      "image": "https://placehold.co/600x400/8e44ad/ffffff?text=TypeMaster+K87"
+    },
+    {
+      "id": 3,
+      "title": "Мышь игровая ClickForce X5",
+      "price": 3290,
+      "description": "Игровая мышь с сенсором 16000 dpi, шесть программируемых кнопок, RGB-подсветка.",
+      "image": "https://placehold.co/600x400/27ae60/ffffff?text=ClickForce+X5"
+    },
+    {
+      "id": 4,
+      "title": "Монитор UltraView 27\" QHD",
+      "price": 24990,
+      "description": "Монитор 27 дюймов, разрешение 2560x1440, IPS-матрица, частота 165 Гц.",
+      "image": "https://placehold.co/600x400/2980b9/ffffff?text=UltraView+27"
+    },
+    {
+      "id": 5,
+      "title": " SSD-накопитель FastDrive 1TB",
+      "price": 8990,
+      "description": "Твердотельный накопитель формата M.2 NVMe, скорость чтения до 3500 МБ/с.",
+      "image": "https://placehold.co/600x400/d35400/ffffff?text=FastDrive+1TB"
+    },
+    {
+      "id": 6,
+      "title": "Кофемашина HomeBar Espresso",
+      "price": 18990,
+      "description": "Компактная рожковая кофемашина с давлением 15 бар и капучинатором.",
+      "image": "https://placehold.co/600x400/7f8c8d/ffffff?text=HomeBar+Espresso"
+    },
+    {
+      "id": 7,
+      "title": "Рюкзак городской CityPack 20L",
+      "price": 3490,
+      "description": "Водонепроницаемый рюкзак с отделением для ноутбука 15,6 дюйма и USB-портом.",
+      "image": "https://placehold.co/600x400/16a085/ffffff?text=CityPack+20L"
+    },
+    {
+      "id": 8,
+      "title": "Умная лампа GlowSmart RGB",
+      "price": 2190,
+      "description": "Умная лампочка с 16 миллионами цветов, управляется со смартфона и голосом.",
+      "image": "https://placehold.co/600x400/c0392b/ffffff?text=GlowSmart+RGB"
+    },
+    {
+      "id": 9,
+      "title": "Веб-камера StreamCast 1080p",
+      "price": 4590,
+      "description": "Веб-камера Full HD с автофокусом, шумоподавляющим микрофоном и штативом.",
+      "image": "https://placehold.co/600x400/2c3e50/ffffff?text=StreamCast"
+    },
+    {
+      "id": 10,
+      "title": "Пауэрбанк EnergyCore 20000",
+      "price": 2990,
+      "description": "Внешний аккумулятор 20000 мАч с двумя USB-выходами и быстрой зарядкой 22,5 Вт.",
+      "image": "https://placehold.co/600x400/f39c12/ffffff?text=EnergyCore"
+    }
+  ],
+  "cart_items": [
+    {
+      "id": 2,
+      "cart_id": "387ce859-8f6c-4fc8-b382-ab35ba28e93f",
+      "product_id": 2,
+      "quantity": 1
+    },
+    {
+      "id": 3,
+      "cart_id": "11ec4f0a-c0a5-419e-a2bb-fd56414a8b06",
+      "product_id": 2,
+      "quantity": 4
+    },
+    {
+      "id": 4,
+      "cart_id": "11ec4f0a-c0a5-419e-a2bb-fd56414a8b06",
+      "product_id": 3,
+      "quantity": 7
+    }
+  ],
+  "cart_items_seq": 4
+}

@@ -1,12 +1,11 @@
 import type { Product } from '../types/Product'
-import { getSupabase } from './supabase'
+import api, { toApiError } from './apiClient'
 
 export async function fetchProducts(): Promise<Product[]> {
-  const { data, error } = await getSupabase().from('products').select('*')
-
-  if (error) {
-    throw new Error(error.message)
+  try {
+    const { data } = await api.get<Product[]>('/api/products')
+    return data
+  } catch (error) {
+    throw toApiError(error)
   }
-
-  return data as Product[]
 }
