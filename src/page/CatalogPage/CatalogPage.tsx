@@ -1,14 +1,9 @@
-import { useQuery } from '@tanstack/react-query'
+import { useProducts } from '../../hooks/useProducts'
 import ProductCard from '../../components/ProductCard/ProductCard'
-import { getProducts } from '../../utils/productsApi'
 import './CatalogPage.css'
 
 function CatalogPage() {
-  const { data: products, isPending, isError, error, refetch } = useQuery({
-    queryKey: ['products'],
-    queryFn: getProducts,
-  })
-  console.log('products=', products);
+  const { data: products, isPending, isError, error, refetch } = useProducts()
   return (
     <main className="catalog-page">
       <div className="container">

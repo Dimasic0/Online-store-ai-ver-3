@@ -1,33 +1,19 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
-import { deleteCartItem, getCartItems, updateQuantity } from '../../utils/cartApi'
+import CartRow from '../../components/CartRow/CartRow'
+import { useCart } from '../../hooks/useCart'
+import { useProducts } from '../../hooks/useProducts'
+import type { CartRowData } from '../../types/cart'
+import { deleteCartItem, updateQuantity } from '../../utils/cartApi'
 import { formatPrice } from '../../utils/formatPrice'
-import { getProducts } from '../../utils/productsApi'
 import './CartPage.css'
-
-interface CartRow {
-  id: number
-  quantity: number
-  product: {
-    id: number
-    title: string
-    price: number
-  }
-}
 
 function CartPage() {
   const queryClient = useQueryClient()
 
-  const productsQuery = useQuery({
-    queryKey: ['products'],
-    queryFn: getProducts,
-  })
+  const productsQuery = useProducts()
+  const cartQuery = useCart()
 
-  const cartQuery = useQuery({
-    queryKey: ['cart'],
-    queryFn: getCartItems,
-  })
-  console.log('cartQuery.data=', cartQuery.data);
   const changeQuantity = useMutation({
     mutationFn: ({ id, quantity }: { id: number; quantity: number }) =>
       updateQuantity(id, quantity),
@@ -48,12 +34,14 @@ function CartPage() {
   const isLoading = productsQuery.isPending || cartQuery.isPending
   const hasError = productsQuery.isError || cartQuery.isError
 
-  const rows = (cartQuery.data ?? []).map((item): CartRow | null => {
+  const rows = (cartQuery.data ?? []).map((item): CartRowData | null => {
     const product = productsQuery.data?.find((p) => p.id === item.id)
-    return product ? { id: item.id, quantity: item.quantity, product } : null
-  }).filter((row): row is CartRow => row !== null)
+    return product
+      ? { id: item.id, quantity: item.quantity, title: product.title, price: product.price }
+      : null
+  }).filter((row): row is CartRowData => row !== null)
 
-  const total = rows.reduce((sum, row) => sum + row.product.price * row.quantity, 0)
+  const total = rows.reduce((sum, row) => sum + row.price * row.quantity, 0)
 
   return (
     <main className="cart-page">
@@ -91,51 +79,14 @@ function CartPage() {
               </thead>
               <tbody>
                 {rows.map((row) => (
-                  <tr key={row.id}>
-                    <td className="cart-page__cell">{row.product.title}</td>
-                    <td className="cart-page__cell">{formatPrice(row.product.price)}</td>
-                    <td className="cart-page__cell">
-                      <div className="cart-page__quantity">
-                        <button
-                          type="button"
-                          className="cart-page__quantity-button"
-                          aria-label={`Уменьшить количество товара «${row.product.title}»`}
-                          disabled={row.quantity <= 1 || changeQuantity.isPending}
-                          onClick={() =>
-                            changeQuantity.mutate({ id: row.id, quantity: row.quantity - 1 })
-                          }
-                        >
-                          −
-                        </button>
-                        <span className="cart-page__quantity-value">{row.quantity}</span>
-                        <button
-                          type="button"
-                          className="cart-page__quantity-button"
-                          aria-label={`Увеличить количество товара «${row.product.title}»`}
-                          disabled={changeQuantity.isPending}
-                          onClick={() =>
-                            changeQuantity.mutate({ id: row.id, quantity: row.quantity + 1 })
-                          }
-                        >
-                          +
-                        </button>
-                      </div>
-                    </td>
-                    <td className="cart-page__cell cart-page__cell--sum">
-                      {formatPrice(row.product.price * row.quantity)}
-                    </td>
-                    <td className="cart-page__cell">
-                      <button
-                        type="button"
-                        className="cart-page__delete"
-                        aria-label={`Удалить товар «${row.product.title}» из корзины`}
-                        disabled={removeItem.isPending}
-                        onClick={() => removeItem.mutate(row.id)}
-                      >
-                        Удалить
-                      </button>
-                    </td>
-                  </tr>
+                  <CartRow
+                    key={row.id}
+                    row={row}
+                    isChangePending={changeQuantity.isPending}
+                    isRemovePending={removeItem.isPending}
+                    onChangeQuantity={(id, quantity) => changeQuantity.mutate({ id, quantity })}
+                    onRemove={(id) => removeItem.mutate(id)}
+                  />
                 ))}
               </tbody>
             </table>

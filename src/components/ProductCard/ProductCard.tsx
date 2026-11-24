@@ -1,16 +1,14 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useCart } from '../../hooks/useCart'
 import type { Product } from '../../types/Product'
-import { addCartItem, getCartItems } from '../../utils/cartApi'
+import { addCartItem } from '../../utils/cartApi'
 import { formatPrice } from '../../utils/formatPrice'
 import './ProductCard.css'
 
 function ProductCard({ id, title, description, image, price }: Product) {
   const queryClient = useQueryClient()
 
-  const { data: cartItems } = useQuery({
-    queryKey: ['cart'],
-    queryFn: getCartItems,
-  })
+  const { data: cartItems } = useCart()
 
   const quantityInCart = cartItems?.find((item) => item.id === id)?.quantity ?? 0
 
