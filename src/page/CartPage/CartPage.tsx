@@ -1,6 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
-import CartRow from '../../components/CartRow/CartRow'
 import { useCart } from '../../hooks/useCart'
 import { useProducts } from '../../hooks/useProducts'
 import type { CartRowData } from '../../types/cart'
@@ -79,14 +78,47 @@ function CartPage() {
               </thead>
               <tbody>
                 {rows.map((row) => (
-                  <CartRow
-                    key={row.id}
-                    row={row}
-                    isChangePending={changeQuantity.isPending}
-                    isRemovePending={removeItem.isPending}
-                    onChangeQuantity={(id, quantity) => changeQuantity.mutate({ id, quantity })}
-                    onRemove={(id) => removeItem.mutate(id)}
-                  />
+                  <tr key={row.id}>
+                    <td className="cart-page__cell">{row.title}</td>
+                    <td className="cart-page__cell">{formatPrice(row.price)}</td>
+                    <td className="cart-page__cell">
+                      <div className="cart-page__quantity">
+                        <button
+                          type="button"
+                          className="cart-page__quantity-button"
+                          aria-label={`Уменьшить количество товара «${row.title}»`}
+                          disabled={row.quantity <= 1 || changeQuantity.isPending}
+                          onClick={() => changeQuantity.mutate({ id: row.id, quantity: row.quantity - 1 })}
+                        >
+                          −
+                        </button>
+                        <span className="cart-page__quantity-value">{row.quantity}</span>
+                        <button
+                          type="button"
+                          className="cart-page__quantity-button"
+                          aria-label={`Увеличить количество товара «${row.title}»`}
+                          disabled={changeQuantity.isPending}
+                          onClick={() => changeQuantity.mutate({ id: row.id, quantity: row.quantity + 1 })}
+                        >
+                          +
+                        </button>
+                      </div>
+                    </td>
+                    <td className="cart-page__cell cart-page__cell--sum">
+                      {formatPrice(row.price * row.quantity)}
+                    </td>
+                    <td className="cart-page__cell">
+                      <button
+                        type="button"
+                        className="cart-page__delete"
+                        aria-label={`Удалить товар «${row.title}» из корзины`}
+                        disabled={removeItem.isPending}
+                        onClick={() => removeItem.mutate(row.id)}
+                      >
+                        Удалить
+                      </button>
+                    </td>
+                  </tr>
                 ))}
               </tbody>
             </table>
