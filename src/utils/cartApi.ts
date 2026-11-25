@@ -1,17 +1,8 @@
 import api, { toApiError } from './apiClient'
 
-export interface CartItem {
+export interface ICartItem {
   id: number
   quantity: number
-}
-
-export async function getCartItems(): Promise<CartItem[]> {
-  try {
-    const { data } = await api.get<CartItem[]>('/api/cart-items')
-    return data
-  } catch (error) {
-    throw toApiError(error)
-  }
 }
 
 export async function addCartItem(productId: number): Promise<void> {

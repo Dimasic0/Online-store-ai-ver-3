@@ -1,11 +1,11 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useCart } from '../../hooks/useCart'
-import type { Product } from '../../types/Product'
+import type { IProduct } from '../../types/Product'
 import { addCartItem } from '../../utils/cartApi'
 import { formatPrice } from '../../utils/formatPrice'
 import './ProductCard.css'
 
-function ProductCard({ id, title, description, image, price }: Product) {
+function ProductCard({ id, title, description, image, price }: IProduct) {
   const queryClient = useQueryClient()
 
   const { data: cartItems } = useCart()

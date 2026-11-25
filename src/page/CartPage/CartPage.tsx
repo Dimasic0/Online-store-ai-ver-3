@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
 import { useCart } from '../../hooks/useCart'
 import { useProducts } from '../../hooks/useProducts'
-import type { CartRowData } from '../../types/cart'
+import type { ICartRowData } from '../../types/cart'
 import { deleteCartItem, updateQuantity } from '../../utils/cartApi'
 import { formatPrice } from '../../utils/formatPrice'
 import './CartPage.css'
@@ -33,12 +33,12 @@ function CartPage() {
   const isLoading = productsQuery.isPending || cartQuery.isPending
   const hasError = productsQuery.isError || cartQuery.isError
 
-  const rows = (cartQuery.data ?? []).map((item): CartRowData | null => {
+  const rows = (cartQuery.data ?? []).map((item): ICartRowData | null => {
     const product = productsQuery.data?.find((p) => p.id === item.id)
     return product
       ? { id: item.id, quantity: item.quantity, title: product.title, price: product.price }
       : null
-  }).filter((row): row is CartRowData => row !== null)
+  }).filter((row): row is ICartRowData => row !== null)
 
   const total = rows.reduce((sum, row) => sum + row.price * row.quantity, 0)
 

@@ -1,4 +1,4 @@
-export interface CartRowData {
+export interface ICartRowData {
   id: number
   quantity: number
   title: string
