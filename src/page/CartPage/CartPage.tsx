@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { useCart } from '../../hooks/useCart'
 import { useChangeQuantity, useRemoveItem } from '../../hooks/useCartMutations'
 import { useProducts } from '../../hooks/useProducts'
+import QueryStatus from '../../components/QueryStatus/QueryStatus'
 import type { ICartRowData } from '../../types/cart'
 import { formatPrice } from '../../utils/formatPrice'
 import './CartPage.css'
@@ -29,12 +30,13 @@ function CartPage() {
     <main className="cart-page">
       <div className="container">
         <h1 className="cart-page__title">Корзина</h1>
-        {isLoading && <p className="cart-page__status">Загрузка корзины…</p>}
-        {!isLoading && hasError && (
-          <p className="cart-page__status">
-            Не удалось загрузить корзину: {(productsQuery.error ?? cartQuery.error)?.message}
-          </p>
-        )}
+        <QueryStatus
+          isPending={isLoading}
+          isError={hasError}
+          error={productsQuery.error ?? cartQuery.error}
+          pendingText="Загрузка корзины…"
+          errorPrefix="Не удалось загрузить корзину"
+        />
         {(changeQuantity.isError || removeItem.isError) && (
           <p className="cart-page__status cart-page__status--error" role="alert">
             Не удалось сохранить изменение: {(changeQuantity.error ?? removeItem.error)?.message}

@@ -1,5 +1,6 @@
 import { useProducts } from '../../hooks/useProducts'
 import ProductCard from '../../components/ProductCard/ProductCard'
+import QueryStatus from '../../components/QueryStatus/QueryStatus'
 import './CatalogPage.css'
 
 function CatalogPage() {
@@ -8,17 +9,14 @@ function CatalogPage() {
     <main className="catalog-page">
       <div className="container">
         <h1 className="catalog-page__title">Каталог</h1>
-        {isPending && <p className="catalog-page__status">Загрузка товаров…</p>}
-        {isError && (
-          <div className="catalog-page__status">
-            <p className="catalog-page__error">
-              Не удалось загрузить товары: {error.message}
-            </p>
-            <button type="button" className="catalog-page__retry" onClick={() => refetch()}>
-              Повторить
-            </button>
-          </div>
-        )}
+        <QueryStatus
+          isPending={isPending}
+          isError={isError}
+          error={error}
+          pendingText="Загрузка товаров…"
+          errorPrefix="Не удалось загрузить товары"
+          onRetry={() => refetch()}
+        />
         {products && (
           <ul className="catalog-page__list">
             {products.map((product) => (
