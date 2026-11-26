@@ -1,24 +1,15 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useCart } from '../../hooks/useCart'
+import { useAddToCart } from '../../hooks/useCartMutations'
 import type { IProduct } from '../../types/Product'
-import { addCartItem } from '../../utils/cartApi'
 import { formatPrice } from '../../utils/formatPrice'
 import './ProductCard.css'
 
 function ProductCard({ id, title, description, image, price }: IProduct) {
-  const queryClient = useQueryClient()
-
   const { data: cartItems } = useCart()
 
   const quantityInCart = cartItems?.find((item) => item.id === id)?.quantity ?? 0
 
-  const addToCart = useMutation({
-    mutationFn: () => addCartItem(id),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['cart'] }),
-    onError: (error) => {
-      console.error('Не удалось добавить товар в корзину:', error)
-    },
-  })
+  const addToCart = useAddToCart()
 
   return (
     <article className="product-card">
@@ -41,13 +32,13 @@ function ProductCard({ id, title, description, image, price }: IProduct) {
             : 'product-card__basket'
         }
         disabled={addToCart.isPending}
-        onClick={() => addToCart.mutate()}
+        onClick={() => addToCart.mutate(id)}
       >
         {quantityInCart > 0 ? `В корзине ${quantityInCart} шт.` : 'Добавить в корзину'}
       </button>
       {addToCart.isError && (
         <p className="product-card__error" role="alert">
-          {(addToCart.error as Error).message}
+          {addToCart.error.message}
         </p>
       )}
     </article>
