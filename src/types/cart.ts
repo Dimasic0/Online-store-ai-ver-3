@@ -1,3 +1,8 @@
+export interface ICartItem {
+  id: number
+  quantity: number
+}
+
 export interface ICartRowData {
   id: number
   quantity: number

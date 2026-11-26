@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import api, { toApiError } from '../utils/apiClient'
-import type { ICartItem } from '../utils/cartApi'
+import type { ICartItem } from '../types/cart'
 
 export function useCart() {
   return useQuery({

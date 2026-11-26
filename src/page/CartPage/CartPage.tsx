@@ -1,34 +1,17 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
 import { useCart } from '../../hooks/useCart'
+import { useChangeQuantity, useRemoveItem } from '../../hooks/useCartMutations'
 import { useProducts } from '../../hooks/useProducts'
 import type { ICartRowData } from '../../types/cart'
-import { deleteCartItem, updateQuantity } from '../../utils/cartApi'
 import { formatPrice } from '../../utils/formatPrice'
 import './CartPage.css'
 
 function CartPage() {
-  const queryClient = useQueryClient()
-
   const productsQuery = useProducts()
   const cartQuery = useCart()
 
-  const changeQuantity = useMutation({
-    mutationFn: ({ id, quantity }: { id: number; quantity: number }) =>
-      updateQuantity(id, quantity),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['cart'] }),
-    onError: (error) => {
-      console.error('Не удалось изменить количество:', error)
-    },
-  })
-
-  const removeItem = useMutation({
-    mutationFn: (id: number) => deleteCartItem(id),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['cart'] }),
-    onError: (error) => {
-      console.error('Не удалось удалить товар:', error)
-    },
-  })
+  const changeQuantity = useChangeQuantity()
+  const removeItem = useRemoveItem()
 
   const isLoading = productsQuery.isPending || cartQuery.isPending
   const hasError = productsQuery.isError || cartQuery.isError

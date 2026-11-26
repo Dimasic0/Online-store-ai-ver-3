@@ -1,30 +1,13 @@
-import api, { toApiError } from './apiClient'
-
-export interface ICartItem {
-  id: number
-  quantity: number
-}
+import api from './apiClient'
 
 export async function addCartItem(productId: number): Promise<void> {
-  try {
-    await api.post('/api/cart-items', { productId })
-  } catch (error) {
-    throw toApiError(error)
-  }
+  await api.post('/api/cart-items', { productId })
 }
 
 export async function updateQuantity(id: number, quantity: number): Promise<void> {
-  try {
-    await api.patch(`/api/cart-items/${id}`, { quantity })
-  } catch (error) {
-    throw toApiError(error)
-  }
+  await api.patch(`/api/cart-items/${id}`, { quantity })
 }
 
 export async function deleteCartItem(id: number): Promise<void> {
-  try {
-    await api.delete(`/api/cart-items/${id}`)
-  } catch (error) {
-    throw toApiError(error)
-  }
+  await api.delete(`/api/cart-items/${id}`)
 }
