@@ -6,11 +6,18 @@
 
 - React 19 + TypeScript
 - Vite
-- Redux Toolkit (@reduxjs/toolkit + react-redux)
+- TanStack React Query (@tanstack/react-query) — серверное состояние (загрузка/мутации API)
+- Redux Toolkit (@reduxjs/toolkit + react-redux) — клиентское состояние, может быть добавлен при необходимости
 - axios
 - HTML, CSS по методологии БЭМ
 - react-router-dom 7
 - Jest + React Testing Library
+
+## Разделение состояний
+
+- Серверное состояние (данные с API: товары, корзина) — через React Query (`useQuery` / `useMutation`, хуки в `src/hooks/`).
+- Клиентское состояние (UI, фильтры, авторизация и т.п.) — при необходимости через Redux Toolkit.
+- Не дублировать одни и те же данные в React Query и Redux.
 
 ## Структура проекта
 
@@ -25,16 +32,18 @@
 │   │   └── ProductCard/
 │   │       ├── ProductCard.tsx
 │   │       └── ProductCard.css
-│   ├── store/         # Redux Toolkit
+│   ├── store/         # Redux Toolkit (клиентское состояние, при необходимости)
 │   │   ├── index.ts   # configureStore, экспорт store
 │   │   ├── hooks.ts   # типизированные useAppDispatch / useAppSelector
 │   │   └── <domain>Slice.ts  # слайсы прямо в store (cartSlice.ts, productsSlice.ts, ...)
+│   ├── hooks/         # React Query хуки (useQuery / useMutation)
+│   │   └── useCart.ts 
 │   ├── types/         # общие TypeScript-типы и интерфейсы
 │   ├── utils/         # вспомогательные функции (camelCase-файлы)
 │   ├── img/           # картинки
 │   ├── App.tsx        # корневой компонент, роутинг
     ├── pages.tsx      # Роутинг страницы 
-│   ├── main.tsx       # точка входа, Provider из react-redux
+│       ├── main.tsx       # точка входа, Provider из react-redux (при использовании Redux)
 │   └── index.css      # глобальные стили
 └── package.json
 ```
@@ -43,7 +52,8 @@
 
 - Одна страница = одна папка в `src/page/`, один компонент = одна папка в `src/components/`.
 - Внутри папки файл компонента и его css носят имя компонента (PascalCase): `ProductCard.tsx`, `ProductCard.css`.
-- Redux-слайсы лежат только прямо в `src/store/` (по одному файлу на домен, без вложенной папки slices); доступ к стору — только через `useAppDispatch` / `useAppSelector` из `src/store/hooks.ts`.
+- Redux-слайсы (если используются) лежат только прямо в `src/store/` (по одному файлу на домен, без вложенной папки slices); доступ к стору — только через `useAppDispatch` / `useAppSelector` из `src/store/hooks.ts`.
+- Серверные данные — только через React Query-хуки в `src/hooks/`, не хранить их в Redux.
 - Общие типы — в `src/types/`, дублировать интерфейсы в компонентах нельзя.
 
 ## БЭМ
@@ -70,7 +80,7 @@
 - Имена интерфейсов начинаются с префикса `I` (например, `IProduct`), имена type-алиасов — с префикса `T` (например, `TProductId`).
 - Не добавлять комментарии в код.
 - Именование: компоненты и страницы — PascalCase, функции/переменные — camelCase, слайсы — `<domain>Slice`.
-- Асинхронная логика для Redux — через createAsyncThunk внутри слайсов.
+- Асинхронная логика для Redux — через createAsyncThunk внутри слайсов (только для клиентского состояния; данные API — через React Query).
 - Соблюдать правила доступности из раздела «Доступность (a11y)».
 
 ## Команды
