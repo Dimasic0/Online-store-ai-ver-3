@@ -92,7 +92,7 @@
 }
 
 .cart-page__total {
-  margin: 24px 0 0;
+  margin-top: 24px;
   text-align: right;
   font-size: 1.3rem;
   font-weight: 600;

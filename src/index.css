@@ -26,7 +26,6 @@
 a {
   font-weight: 500;
   color: var(--color-primary);
-  text-decoration: none;
 }
 
 a:hover {
@@ -36,7 +35,6 @@ a:hover {
 body {
   margin: 0;
   min-width: 320px;
-  min-height: 100vh;
 }
 
 h1 {
