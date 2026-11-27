@@ -109,7 +109,7 @@
 }
 
 .product-card__basket--in-cart {
-  background-color: var(--color-success, #1e8e3e);
+  background-color:  #1e8e3e;
 }
 
 .product-card__error {
