@@ -1,7 +1,7 @@
-import { Link } from 'react-router-dom'
-import Pages from './pages'
+﻿import { Link } from 'react-router-dom'
+import Pages from '../pages'
 import './App.css'
-import { useCart } from './hooks/useCart'
+import { useCart } from '../hooks/useCart'
 
 function App() {
   const { data: cartItems } = useCart();
@@ -11,11 +11,11 @@ function App() {
   return (
     <>
       <header className="header">
-        <nav className="header__nav" aria-label="Основная навигация">
+        <nav className="header__nav" aria-label="РћСЃРЅРѕРІРЅР°СЏ РЅР°РІРёРіР°С†РёСЏ">
           <Link to="/cart" className="header__cart-link">
-            Корзина
+            РљРѕСЂР·РёРЅР°
             {totalQuantity > 0 && (
-              <span className="header__cart-count" aria-label={`В корзине ${totalQuantity} шт.`}>
+              <span className="header__cart-count" aria-label={`Р’ РєРѕСЂР·РёРЅРµ ${totalQuantity} С€С‚.`}>
                 {totalQuantity}
               </span>
             )}
