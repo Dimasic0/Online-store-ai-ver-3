@@ -61,7 +61,7 @@ function CartPage() {
                   </th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="cart-page__table-tbody">
                 {rows.map((row) => (
                   <tr key={row.id}>
                     <td className="cart-page__cell">{row.title}</td>
