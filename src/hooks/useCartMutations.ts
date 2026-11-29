@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import type { UseMutationOptions, UseMutationResult } from '@tanstack/react-query'
 import type { AxiosError } from 'axios'
 import { addCartItem, deleteCartItem, updateQuantity } from '../utils/cartApi'
+import type { IUpdateQuantityPayload } from '../types/cart'
 
 type TCartMutationOptions<TData, TVariables> = Omit<
   UseMutationOptions<TData, AxiosError, TVariables>,
@@ -33,9 +34,9 @@ export function useAddToCart(options?: TCartMutationOptions<void, number>) {
   return useCartMutation((productId: number) => addCartItem(productId), options)
 }
 
-export function useChangeQuantity(options?: TCartMutationOptions<void, { id: number; quantity: number }>) {
+export function useChangeQuantity(options?: TCartMutationOptions<void, IUpdateQuantityPayload>) {
   return useCartMutation(
-    ({ id, quantity }: { id: number; quantity: number }) => updateQuantity(id, quantity),
+    ({ id, quantity }: IUpdateQuantityPayload) => updateQuantity(id, quantity),
     options,
   )
 }

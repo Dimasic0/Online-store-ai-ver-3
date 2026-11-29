@@ -7,11 +7,14 @@ const api = axios.create({
   baseURL: apiUrl,
 })
 
+interface IApiErrorData {
+  message?: string
+}
+
 export function toApiError(error: unknown): Error {
   if (axios.isAxiosError(error)) {
-    const message =
-      (typeof error.response?.data?.message === 'string' && error.response.data.message) ||
-      error.message
+    const data = error.response?.data as IApiErrorData | undefined
+    const message = (typeof data?.message === 'string' && data.message) || error.message
     return new Error(message)
   }
   return error instanceof Error ? error : new Error('Неизвестная ошибка')

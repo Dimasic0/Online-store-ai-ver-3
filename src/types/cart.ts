@@ -9,3 +9,8 @@ export interface ICartRowData {
   title: string
   price: number
 }
+
+export interface IUpdateQuantityPayload {
+  id: number
+  quantity: number
+}
