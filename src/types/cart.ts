@@ -10,6 +10,10 @@ export interface ICartRowData {
   price: number
 }
 
+export interface IAddToCartPayload {
+  productId: number
+}
+
 export interface IUpdateQuantityPayload {
   id: number
   quantity: number

@@ -1,15 +1,12 @@
 import axios from 'axios'
 import type { AxiosError } from 'axios'
+import type { IApiErrorData } from '../types/api'
 
 const apiUrl = import.meta.env.VITE_API_URL ?? 'http://localhost:3001'
 
 const api = axios.create({
   baseURL: apiUrl,
 })
-
-interface IApiErrorData {
-  message?: string
-}
 
 export function toApiError(error: unknown): Error {
   if (axios.isAxiosError(error)) {
