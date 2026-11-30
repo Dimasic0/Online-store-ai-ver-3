@@ -1,10 +1,20 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import type { UseMutationOptions, UseMutationResult } from '@tanstack/react-query'
 import type { AxiosError } from 'axios'
-import { addCartItem, deleteCartItem, updateQuantity } from '../utils/cartApi'
+import axios from 'axios'
+import { toApiError } from '../utils/apiClient'
 import type { IUpdateQuantityPayload } from '../types/cart'
 
-type TCartMutationOptions<TData, TVariables> = Omit<
+const cartApi = axios.create({
+  baseURL: `${import.meta.env.VITE_API_URL ?? 'http://localhost:3001'}/api/cart-items`,
+})
+
+cartApi.interceptors.response.use(
+  (response) => response,
+  (error: AxiosError) => Promise.reject(toApiError(error)),
+)
+
+type TCartMutationOptions<TData, TVariables = unknown> = Omit<
   UseMutationOptions<TData, AxiosError, TVariables>,
   'mutationFn'
 >
@@ -31,16 +41,24 @@ function useCartMutation<TData = void, TVariables = void>(
 }
 
 export function useAddToCart(options?: TCartMutationOptions<void, number>) {
-  return useCartMutation((productId: number) => addCartItem(productId), options)
-}
-
-export function useChangeQuantity(options?: TCartMutationOptions<void, IUpdateQuantityPayload>) {
   return useCartMutation(
-    ({ id, quantity }: IUpdateQuantityPayload) => updateQuantity(id, quantity),
+    async (productId: number) => {
+      await cartApi.post('', { productId })
+    },
     options,
   )
 }
 
+export function useChangeQuantity(
+  options?: TCartMutationOptions<void, IUpdateQuantityPayload>,
+) {
+  return useCartMutation(async ({ id, quantity }: IUpdateQuantityPayload) => {
+    await cartApi.patch(`/${id}`, { quantity })
+  }, options)
+}
+
 export function useRemoveItem(options?: TCartMutationOptions<void, number>) {
-  return useCartMutation((id: number) => deleteCartItem(id), options)
+  return useCartMutation(async (id: number) => {
+    await cartApi.delete(`/${id}`)
+  }, options)
 }
