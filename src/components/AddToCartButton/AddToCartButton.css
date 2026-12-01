@@ -1,0 +1,29 @@
+.add-to-cart-button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: var(--radius-card);
+  background-color: var(--color-primary);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.add-to-cart-button:hover {
+  filter: brightness(1.1);
+}
+
+.add-to-cart-button:active {
+  transform: scale(0.98);
+}
+
+.add-to-cart-button--in-cart {
+  background-color: #1e8e3e;
+}
+
+.add-to-cart-button__error {
+  margin: 8px 0 0;
+  color: var(--color-danger);
+  font-size: 13px;
+}

@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import type { UseMutationOptions, UseMutationResult } from '@tanstack/react-query'
-import type { AxiosError, AxiosInstance } from 'axios'
+import type { AxiosInstance } from 'axios'
 import axios from 'axios'
 import { toApiError } from '../utils/apiClient'
 import type { TApiError } from "../types/api";

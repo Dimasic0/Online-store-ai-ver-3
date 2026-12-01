@@ -88,6 +88,19 @@ const server = createServer(async (req, res) => {
       return
     }
 
+    const productMatch = req.method === 'GET' && url.pathname.match(/^\/api\/products\/(\d+)$/)
+    if (productMatch) {
+      const id = Number(productMatch[1])
+      const db = await readDb()
+      const product = db.products.find((p) => p.id === id)
+      if (!product) {
+        sendJson(res, 404, { message: 'Товар не найден' })
+        return
+      }
+      sendJson(res, 200, product)
+      return
+    }
+
     if (req.method === 'GET' && url.pathname === '/api/cart-items') {
       const db = await readDb()
       sendJson(res, 200, db.cart_items)

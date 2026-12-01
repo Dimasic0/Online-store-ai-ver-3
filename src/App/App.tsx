@@ -11,11 +11,14 @@ function App() {
   return (
     <>
       <header className="header">
-        <nav className="header__nav" aria-label="РћСЃРЅРѕРІРЅР°СЏ РЅР°РІРёРіР°С†РёСЏ">
+        <nav className="header__nav" aria-label="Основная навигация">
+          <Link to="/" className="header__catalog-link">
+            Каталог
+          </Link>
           <Link to="/cart" className="header__cart-link">
-            РљРѕСЂР·РёРЅР°
+            Корзина
             {totalQuantity > 0 && (
-              <span className="header__cart-count" aria-label={`Р’ РєРѕСЂР·РёРЅРµ ${totalQuantity} С€С‚.`}>
+              <span className="header__cart-count" aria-label={`В корзине ${totalQuantity} шт.`}>
                 {totalQuantity}
               </span>
             )}

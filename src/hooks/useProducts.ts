@@ -15,3 +15,17 @@ export function useProducts() {
     },
   })
 }
+
+export function useProduct(id: number) {
+  return useQuery({
+    queryKey: ['products', id],
+    queryFn: async () => {
+      try {
+        const { data } = await api.get<IProduct>(`/api/products/${id}`)
+        return data
+      } catch (error) {
+        throw toApiError(error)
+      }
+    },
+  })
+}
