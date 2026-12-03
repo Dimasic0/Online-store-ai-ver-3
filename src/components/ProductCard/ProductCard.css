@@ -91,6 +91,7 @@
   color: var(--color-danger);
 }
 
-.product-card__footer {
+.product-card > .add-to-cart-button {
   margin: 0 16px 16px;
+  align-self: flex-start;
 }
