@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useCart } from '../../hooks/useCart'
 import { useChangeQuantity, useRemoveItem } from '../../hooks/useCartMutations'
@@ -13,6 +14,8 @@ function CartPage() {
 
   const changeQuantity = useChangeQuantity()
   const removeItem = useRemoveItem()
+
+  const [isCheckoutOpen, setIsCheckoutOpen] = useState(false)
 
   const isLoading = productsQuery.isPending || cartQuery.isPending
   const hasError = productsQuery.isError || cartQuery.isError
@@ -110,6 +113,13 @@ function CartPage() {
             <p className="cart-page__total">
               Итого: {formatPrice(total)}
             </p>
+            <button
+              type="button"
+              className="cart-page__checkout"
+              onClick={() => setIsCheckoutOpen(!isCheckoutOpen)}
+            >
+              Оформить заказ
+            </button>
           </>
         )}
       </div>

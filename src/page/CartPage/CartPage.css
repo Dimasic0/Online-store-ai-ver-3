@@ -97,3 +97,25 @@
   font-size: 1.3rem;
   font-weight: 600;
 }
+
+.cart-page__checkout {
+  display: block;
+  margin: 24px 0 0 auto;
+  padding: 12px 24px;
+  border: none;
+  border-radius: var(--radius-card);
+  background-color: var(--color-primary);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.cart-page__checkout:hover {
+  filter: brightness(1.1);
+}
+
+.cart-page__checkout:active {
+  transform: scale(0.98);
+}
