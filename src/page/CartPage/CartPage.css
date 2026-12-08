@@ -35,6 +35,9 @@
   border-bottom: 0;
 }
 
+.cart-page__table ~ * {
+  margin-left: auto;
+}
 .cart-page__cell--sum {
   font-weight: 600;
 }
@@ -100,7 +103,7 @@
 
 .cart-page__checkout {
   display: block;
-  margin: 24px 0 0 auto;
+  margin-top: 24px;
   padding: 12px 24px;
   border: none;
   border-radius: var(--radius-card);
