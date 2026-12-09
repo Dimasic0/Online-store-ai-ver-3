@@ -75,7 +75,10 @@ function CartPage() {
                           type="button"
                           className="cart-page__quantity-button"
                           aria-label={`Уменьшить количество товара «${row.title}»`}
-                          disabled={row.quantity <= 1 || changeQuantity.isPending}
+                          disabled={
+                            row.quantity <= 1 ||
+                            (changeQuantity.isPending && changeQuantity.variables?.id === row.id)
+                          }
                           onClick={() => changeQuantity.mutate({ id: row.id, quantity: row.quantity - 1 })}
                         >
                           −
@@ -85,7 +88,7 @@ function CartPage() {
                           type="button"
                           className="cart-page__quantity-button"
                           aria-label={`Увеличить количество товара «${row.title}»`}
-                          disabled={changeQuantity.isPending}
+                          disabled={changeQuantity.isPending && changeQuantity.variables?.id === row.id}
                           onClick={() => changeQuantity.mutate({ id: row.id, quantity: row.quantity + 1 })}
                         >
                           +
