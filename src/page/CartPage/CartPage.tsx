@@ -29,6 +29,8 @@ function CartPage() {
 
   const total = rows.reduce((sum, row) => sum + row.price * row.quantity, 0)
 
+  const getDisabled = (id: number) => (changeQuantity.isPending || removeItem.isPending) && changeQuantity.variables?.id === id;
+
   return (
     <main className="cart-page">
       <div className="container">
@@ -76,8 +78,7 @@ function CartPage() {
                           className="cart-page__quantity-button"
                           aria-label={`Уменьшить количество товара «${row.title}»`}
                           disabled={
-                            row.quantity <= 1 ||
-                            (changeQuantity.isPending && changeQuantity.variables?.id === row.id)
+                            row.quantity <= 1 || getDisabled(row.id)
                           }
                           onClick={() => changeQuantity.mutate({ id: row.id, quantity: row.quantity - 1 })}
                         >
@@ -88,7 +89,7 @@ function CartPage() {
                           type="button"
                           className="cart-page__quantity-button"
                           aria-label={`Увеличить количество товара «${row.title}»`}
-                          disabled={changeQuantity.isPending && changeQuantity.variables?.id === row.id}
+                          disabled={getDisabled(row.id)}
                           onClick={() => changeQuantity.mutate({ id: row.id, quantity: row.quantity + 1 })}
                         >
                           +
@@ -103,7 +104,7 @@ function CartPage() {
                         type="button"
                         className="cart-page__delete"
                         aria-label={`Удалить товар «${row.title}» из корзины`}
-                        disabled={removeItem.isPending}
+                        disabled={getDisabled(row.id)}
                         onClick={() => removeItem.mutate(row.id)}
                       >
                         Удалить
