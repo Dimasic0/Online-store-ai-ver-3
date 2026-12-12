@@ -82,12 +82,11 @@
   transform: scale(1.1);
 }
 
-.product-card__favorite svg {
+.product-card__favorite img {
   color: var(--color-icon-muted);
-  transition: color 0.15s ease;
 }
 
-.product-card__favorite:hover svg {
+.product-card__favorite:hover img {
   color: var(--color-danger);
 }
 

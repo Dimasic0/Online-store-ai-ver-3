@@ -35,6 +35,9 @@ a:hover {
 body {
   margin: 0;
   min-width: 320px;
+  background-image: url('./img/background.png');  
+  background-repeat: repeat;
+  background-color: var(--color-page);
 }
 
 h1 {

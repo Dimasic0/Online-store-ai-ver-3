@@ -4,6 +4,7 @@ import { useCart } from '../../hooks/useCart'
 import { useChangeQuantity, useRemoveItem } from '../../hooks/useCartMutations'
 import { useProducts } from '../../hooks/useProducts'
 import QueryStatus from '../../components/QueryStatus/QueryStatus'
+import PaymentForm from '../../components/PaymentForm/PaymentForm'
 import type { ICartRowData } from '../../types/cart'
 import { formatPrice } from '../../utils/formatPrice'
 import './CartPage.css'
@@ -124,6 +125,7 @@ function CartPage() {
             >
               Оформить заказ
             </button>
+            {isCheckoutOpen && <PaymentForm onClose={() => setIsCheckoutOpen(false)} />}
           </>
         )}
       </div>

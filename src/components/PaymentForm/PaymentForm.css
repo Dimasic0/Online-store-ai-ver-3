@@ -1,0 +1,94 @@
+.payment-form {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 320px;
+  margin: 24px 0 0 auto;
+  padding: 20px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.payment-form__label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.payment-form__input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.payment-form__input:focus {
+  border-color: var(--color-primary);
+  outline: none;
+}
+
+.payment-form__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.payment-form__close:hover {
+  background-color: var(--color-page);
+}
+
+.payment-form__close img {
+  color: var(--color-text-muted);
+}
+
+.payment-form__close:hover img {
+  color: var(--color-text);
+}
+
+.payment-form__row {
+  display: flex;
+  gap: 12px;
+}
+
+.payment-form__row > .payment-form__label:first-child {
+  min-width: 140px;
+}
+
+.payment-form__submit {
+  padding: 10px 16px;
+  border: none;
+  border-radius: var(--radius-card);
+  background-color: var(--color-primary);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.payment-form__submit:hover {
+  filter: brightness(1.1);
+}
+
+.payment-form__submit:active {
+  transform: scale(0.98);
+}
