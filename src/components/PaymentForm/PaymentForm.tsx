@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import type { FormEvent, ChangeEvent } from 'react'
-import { formatCardNumber } from '../../utils/formatCardNumber'
+import type { FormEvent } from 'react'
+import FormattedInput from '../FormattedInput/FormattedInput'
+import { formatCardExpiry, formatCardNumber, formatCvv } from '../../utils/formatCardNumber'
 import closeIcon from '../../img/close.svg'
 import './PaymentForm.css'
 
@@ -9,13 +10,8 @@ interface IPaymentFormProps {
 }
 
 function PaymentForm({ onClose }: IPaymentFormProps) {
-  const [cardNumber, setCardNumber] = useState('')
   const [expiry, setExpiry] = useState('')
   const [cvv, setCvv] = useState('')
-
-  const handleCardNumberChange = (event: ChangeEvent<HTMLInputElement>) => {
-    setCardNumber(formatCardNumber(event.target.value))
-  }
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -33,8 +29,7 @@ function PaymentForm({ onClose }: IPaymentFormProps) {
       </button>
       <label className="payment-form__label" htmlFor="card-number">
         Введите номер карты
-        <input
-          className="payment-form__input"
+        <FormattedInput
           id="card-number"
           name="card-number"
           type="text"
@@ -42,29 +37,27 @@ function PaymentForm({ onClose }: IPaymentFormProps) {
           autoComplete="cc-number"
           maxLength={19}
           placeholder="0000 0000 0000 0000"
-          value={cardNumber}
-          onChange={handleCardNumberChange}
+          format={formatCardNumber}
         />
       </label>
       <div className="payment-form__row">
         <label className="payment-form__label" htmlFor="card-expiry">
           Месяц и год
-          <input
-            className="payment-form__input"
+          <FormattedInput
             id="card-expiry"
             name="card-expiry"
             type="text"
             inputMode="numeric"
             autoComplete="cc-exp"
             placeholder="ММ/ГГ"
+            format={formatCardExpiry}
             value={expiry}
-            onChange={(evt) => setExpiry(evt.target.value)}
+            onChange={setExpiry}
           />
         </label>
         <label className="payment-form__label" htmlFor="card-cvv">
           CVV
-          <input
-            className="payment-form__input"
+          <FormattedInput
             id="card-cvv"
             name="card-cvv"
             type="password"
@@ -72,8 +65,9 @@ function PaymentForm({ onClose }: IPaymentFormProps) {
             autoComplete="cc-csc"
             placeholder="123"
             maxLength={3}
+            format={formatCvv}
             value={cvv}
-            onChange={(evt) => setCvv(evt.target.value)}
+            onChange={setCvv}
           />
         </label>
       </div>

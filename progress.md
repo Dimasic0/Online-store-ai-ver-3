@@ -39,3 +39,11 @@
 2. Тесты: настройка Jest + React Testing Library (зависимостей ещё нет — спрашивать разрешение пользователя на установку), покрытие formatPrice, корзины, каталога.
 3. Каталог: поиск (`type="search"`), фильтры по категориям, сортировка; состояние фильтров — уточнить (локально или Redux Toolkit).
 4. Адаптивность/полировка: мобильная вёрстка корзины, шапка/футер.
+
+## 2026-12-14: Локальные фото товаров
+
+- Проблема: placehold.co недоступен из сети, все картинки товаров не отображались.
+- Скачаны 10 реальных фото с Wikimedia Commons в src/img/ (product-headphones.jpg, product-keyboard.jpg, product-mouse.jpg, product-monitor.jpg, product-ssd.jpg, product-coffee.jpg, product-backpack.jpg, product-bulb.png, product-webcam.jpg, product-powerbank.jpg).
+- В server/data/db.json поле image у всех 10 товаров заменено на локальные пути /src/img/... (правка через .Replace по URL-заглушкам, UTF-8 без BOM сохранён).
+- Проверено в браузере: каталог и карточка товара (/product/5) показывают реальные фото; в diagnostics старые записи про placehold.co относятся к предыдущим поколениям страницы.
+- npm run lint и npm run build проходят без ошибок.
