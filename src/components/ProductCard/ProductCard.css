@@ -23,6 +23,8 @@
 .product-card__image {
   display: block;
   width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
 }
 
 .product-card__title-link {
