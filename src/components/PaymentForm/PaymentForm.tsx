@@ -13,8 +13,8 @@ function PaymentForm({ onClose }: IPaymentFormProps) {
   const [expiry, setExpiry] = useState('')
   const [cvv, setCvv] = useState('')
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
+  const handleSubmit = (evt: FormEvent<HTMLFormElement>) => {
+    evt.preventDefault()
   }
 
   return (

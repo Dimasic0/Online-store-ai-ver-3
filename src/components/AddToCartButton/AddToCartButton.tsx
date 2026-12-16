@@ -1,5 +1,7 @@
+import { useNavigate } from 'react-router-dom'
 import { useCart } from '../../hooks/useCart'
 import { useAddToCart } from '../../hooks/useCartMutations'
+import { useMe } from '../../hooks/useAuth'
 import './AddToCartButton.css'
 
 interface IAddToCartButtonProps {
@@ -7,11 +9,24 @@ interface IAddToCartButtonProps {
 }
 
 function AddToCartButton({ productId }: IAddToCartButtonProps) {
+  const navigate = useNavigate()
+  const meQuery = useMe()
+  // Гость не имеет корзины: вместо запроса сразу отправляем на вход
+  const isAuthenticated = meQuery.data !== undefined && meQuery.data !== null
+
   const { data: cartItems } = useCart()
 
-  const quantityInCart = cartItems?.find((item) => item.id === productId)?.quantity ?? 0
+  const quantityInCart = cartItems?.find((item) => item.productId === productId)?.quantity ?? 0
 
   const addToCart = useAddToCart()
+
+  const handleClick = () => {
+    if (!isAuthenticated) {
+      navigate('/login')
+      return
+    }
+    addToCart.mutate(productId)
+  }
 
   return (
     <>
@@ -23,7 +38,7 @@ function AddToCartButton({ productId }: IAddToCartButtonProps) {
             : 'add-to-cart-button'
         }
         disabled={addToCart.isPending}
-        onClick={() => addToCart.mutate(productId)}
+        onClick={handleClick}
       >
         {quantityInCart > 0 ? `В корзине ${quantityInCart} шт.` : 'Добавить в корзину'}
       </button>

@@ -74,15 +74,37 @@
   "cart_items": [
     {
       "id": 1,
-      "quantity": 8
+      "userId": 1,
+      "productId": 1,
+      "quantity": 2
     },
     {
       "id": 2,
-      "quantity": 2
+      "userId": 2,
+      "productId": 1,
+      "quantity": 1
     },
     {
       "id": 3,
-      "quantity": 2
+      "userId": 2,
+      "productId": 3,
+      "quantity": 1
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "email": "demo@example.com",
+      "name": "Demo",
+      "salt": "0eb1acd9c93c849ecf43ef06966e508f",
+      "passwordHash": "11f86572499583c89848a5aa6c68ed6dce0891a2b360b2423618c792afc66fd4e06e1eaec8bd5cc91b1f324ed3574cec27fc103fbcd0f082c592342b3b27349d"
+    },
+    {
+      "id": 2,
+      "email": "dmitriy.golovin.2001.03@mail.ru",
+      "name": "Дима",
+      "salt": "e3993831506ebb19d077c6dc5f0778e4",
+      "passwordHash": "909a79e28bd95963601fd9f64b6eec1094b4eaca58e880203347418d01d489cf4d4e1ccca84fedd72790bcfb0e61aa8aed45c171ac3c57fd0fa40359a4c5d25f"
     }
   ]
 }

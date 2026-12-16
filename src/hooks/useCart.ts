@@ -1,7 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
-import api, { toApiError } from '../utils/apiClient'
+import api, { getAuthToken, toApiError } from '../utils/apiClient'
 import type { ICartItem } from '../types/cart'
 
+// Корзина запрашивается только для авторизованного пользователя (есть токен)
 export function useCart() {
   return useQuery({
     queryKey: ['cart'],
@@ -13,5 +14,6 @@ export function useCart() {
         throw toApiError(error)
       }
     },
+    enabled: getAuthToken() !== null,
   })
 }

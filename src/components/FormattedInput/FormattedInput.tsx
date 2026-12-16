@@ -16,8 +16,8 @@ function FormattedInput({
 }: IFormattedInputProps) {
   const [formattedValue, setFormattedValue] = useState(value)
 
-  const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
-    const nextValue = event.target.value
+  const handleChange = (evt: ChangeEvent<HTMLInputElement>) => {
+    const nextValue = evt.target.value
     const formatted = format ? format(nextValue) : nextValue
     setFormattedValue(formatted)
     onChange?.(formatted)
