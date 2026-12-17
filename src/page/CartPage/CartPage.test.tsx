@@ -107,8 +107,7 @@ function mockLoadedState(cartItems: ICartItem[] = [createCartItem()]) {
 
 describe('CartPage', () => {
   it('показывает заголовок и текст загрузки, пока корзина грузится', () => {
-    mockProductsQuery({ data: undefined, isPending: false, isError: false, error: null })
-    mockCartQuery({ data: undefined, isPending: true, isError: false, error: null })
+    mockPendingState()
 
     renderPage()
 
@@ -117,7 +116,7 @@ describe('CartPage', () => {
   })
 
   it('показывает ошибку, если загрузка корзины не удалась', () => {
-    mockProductsQuery({ data: undefined, isPending: false, isError: false, error: null })
+    mockPendingState()
     mockCartQuery({
       data: undefined,
       isPending: false,
@@ -210,7 +209,10 @@ describe('CartPage', () => {
   })
 
   it('блокирует кнопки строки во время мутации этой строки', () => {
-    mockLoadedState()
+    mockLoadedState([
+      createCartItem(),
+      createCartItem({ id: 2, productId: 2, quantity: 3 }),
+    ])
     mockMutationHook(mockedUseChangeQuantity, {
       isPending: true,
       variables: { id: 1, quantity: 3 } satisfies IUpdateQuantityPayload,
