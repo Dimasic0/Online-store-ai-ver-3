@@ -88,12 +88,18 @@
       "id": 3,
       "userId": 2,
       "productId": 3,
-      "quantity": 1
+      "quantity": 4
     },
     {
       "id": 4,
       "userId": 2,
       "productId": 2,
+      "quantity": 1
+    },
+    {
+      "id": 5,
+      "userId": 3,
+      "productId": 1,
       "quantity": 1
     }
   ],
@@ -111,6 +117,13 @@
       "name": "Дима",
       "salt": "e3993831506ebb19d077c6dc5f0778e4",
       "passwordHash": "909a79e28bd95963601fd9f64b6eec1094b4eaca58e880203347418d01d489cf4d4e1ccca84fedd72790bcfb0e61aa8aed45c171ac3c57fd0fa40359a4c5d25f"
+    },
+    {
+      "id": 3,
+      "email": "vischeck@example.com",
+      "name": "Тест",
+      "salt": "81074b1540e4fffb2cc37100350c9e2b",
+      "passwordHash": "9bd22f6a136beac3e621017757ebe5293ee83d0dcb13e7a198b6e1fad055c921c9ed87080b8dedd85bbc1d33e93ae088e2639e5baaaaeb0cc9b97dcda598940b"
     }
   ]
 }

@@ -1,0 +1,9 @@
+<svg width="42" height="32" viewBox="0 0 42 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="chip-gradient" x1="0" y1="0" x2="42" y2="32" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fde68a"/>
+      <stop offset="1" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="42" height="32" rx="6" fill="url(#chip-gradient)"/>
+</svg>
