@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import FormattedInput from '../FormattedInput/FormattedInput'
 import { formatCardExpiry, formatCardNumber, formatCvv } from '../../utils/formatCardNumber'
@@ -13,6 +13,58 @@ function PaymentForm({ onClose }: IPaymentFormProps) {
   const [expiry, setExpiry] = useState('')
   const [cvv, setCvv] = useState('')
 
+  // Ссылки на диалог для управления фокусом и фокус-ловушки
+  const dialogRef = useRef<HTMLFormElement>(null)
+
+  // Блокируем прокрутку страницы за модальным окном на время его открытия
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = previousOverflow
+    }
+  }, [])
+
+  // При открытии переводим фокус в первое поле формы,
+  // при закрытии (размонтировании) возвращаем фокус не туда, куда он «упал»,
+  // а на кнопку, открывшую модалку
+  useEffect(() => {
+    const opener = document.activeElement as HTMLElement | null
+    dialogRef.current?.querySelector<HTMLInputElement>('input')?.focus()
+    return () => opener?.focus()
+  }, [])
+
+  useEffect(() => {
+    const handleKeyDown = (evt: KeyboardEvent) => {
+      // Закрытие модалки по Escape
+      if (evt.key === 'Escape') {
+        onClose()
+        return
+      }
+      // Фокус-ловушка: Tab и Shift+Tab не должны покидать диалог
+      if (evt.key !== 'Tab' || !dialogRef.current) return
+      const focusables = dialogRef.current.querySelectorAll<HTMLElement>(
+        'button, input',
+      )
+      // В диалоге нет интерактивных элементов — ловушка не нужна
+      if (focusables.length === 0) return
+      const first = focusables[0]
+      const last = focusables[focusables.length - 1]
+      const current = document.activeElement
+      // Shift+Tab с первого элемента переводит фокус на последний,
+      // Tab с последнего — на первый: фокус зацикливается внутри диалога
+      if (evt.shiftKey && current === first) {
+        evt.preventDefault()
+        last.focus()
+      } else if (!evt.shiftKey && current === last) {
+        evt.preventDefault()
+        first.focus()
+      }
+    }
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [onClose])
+
   const handleSubmit = (evt: FormEvent<HTMLFormElement>) => {
     evt.preventDefault()
   }
@@ -21,6 +73,7 @@ function PaymentForm({ onClose }: IPaymentFormProps) {
     <div className="payment-form">
       <div className="payment-form__backdrop" aria-hidden="true" />
       <form
+        ref={dialogRef}
         className="payment-form__dialog"
         role="dialog"
         aria-modal="true"

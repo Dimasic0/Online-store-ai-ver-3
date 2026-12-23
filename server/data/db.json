@@ -101,6 +101,12 @@
       "userId": 3,
       "productId": 1,
       "quantity": 1
+    },
+    {
+      "id": 6,
+      "userId": 2,
+      "productId": 4,
+      "quantity": 2
     }
   ],
   "users": [
