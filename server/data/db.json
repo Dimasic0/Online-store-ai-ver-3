@@ -107,6 +107,12 @@
       "userId": 2,
       "productId": 4,
       "quantity": 2
+    },
+    {
+      "id": 7,
+      "userId": 4,
+      "productId": 3,
+      "quantity": 1
     }
   ],
   "users": [
@@ -130,6 +136,13 @@
       "name": "Тест",
       "salt": "81074b1540e4fffb2cc37100350c9e2b",
       "passwordHash": "9bd22f6a136beac3e621017757ebe5293ee83d0dcb13e7a198b6e1fad055c921c9ed87080b8dedd85bbc1d33e93ae088e2639e5baaaaeb0cc9b97dcda598940b"
+    },
+    {
+      "id": 4,
+      "email": "golovina-irina@inbox.ru",
+      "name": "Ира",
+      "salt": "a0f33fc3a5e1e42b10141620f0e0cdf4",
+      "passwordHash": "8309c90629bbca969220468c98c54fbf6c63095c6a63fb2610558658587f6dcdd9add81fcd0c00cdf2b406c808f2a2e3b1e774ab2b45d2c2bec64b4d9049756c"
     }
   ]
 }
