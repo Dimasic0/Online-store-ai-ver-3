@@ -54,11 +54,11 @@ function PaymentForm({ onClose }: IPaymentFormProps) {
       // Shift+Tab с первого элемента переводит фокус на последний,
       // Tab с последнего — на первый: фокус зацикливается внутри диалога
       if (evt.shiftKey && current === first) {
-        evt.preventDefault()
-        last.focus()
+        evt.preventDefault();
+        last.focus();
       } else if (!evt.shiftKey && current === last) {
-        evt.preventDefault()
-        first.focus()
+        evt.preventDefault();
+        first.focus();
       }
     }
     document.addEventListener('keydown', handleKeyDown)
