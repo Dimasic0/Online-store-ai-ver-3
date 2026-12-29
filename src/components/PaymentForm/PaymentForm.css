@@ -1,0 +1,188 @@
+.payment-form {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.payment-form__backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.payment-form__dialog {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(360px, calc(100vw - 32px));
+  padding: 24px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.payment-form__title {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.payment-form__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: var(--color-text-muted);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.payment-form__close:hover {
+  background-color: var(--color-page);
+  color: var(--color-text);
+}
+
+.payment-form__card {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background-image:
+    url('../../img/card-chip.svg'),
+    url('../../img/card-wave.svg'),
+    url('../../img/card-wave.svg'),
+    linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #60a5fa 100%);
+  background-repeat: no-repeat;
+  background-position:
+    20px 20px,
+    calc(100% + 60px) -70px,
+    calc(100% + 60px) calc(100% + 110px),
+    0 0;
+  background-size:
+    42px 32px,
+    200px 200px,
+    200px 200px,
+    100% 100%;
+  box-shadow: var(--shadow-control);
+}
+
+.payment-form__card-number {
+  margin: 56px 0 0;
+  font-family: 'Courier New', monospace;
+  font-size: 19px;
+  letter-spacing: 2px;
+  color: #fff;
+}
+
+.payment-form__card-caption {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.payment-form__card-value {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #fff;
+}
+
+.payment-form__card-fields {
+  display: grid;
+  grid-template-columns: 160px max-content 1fr;
+  gap: 2px 20px;
+  margin: 22px -20px 0;
+  padding: 0 20px;
+}
+
+.payment-form__card-caption--holder {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.payment-form__card-value--holder {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.payment-form__card-caption--expiry {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.payment-form__card-value--expiry {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.payment-form__card-caption--cvv {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+}
+
+.payment-form__card-value--cvv {
+  grid-column: 3;
+  grid-row: 2;
+  justify-self: end;
+}
+
+.payment-form__label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.payment-form__row {
+  display: flex;
+  gap: 12px;
+}
+
+.payment-form__row > .payment-form__label:first-child {
+  min-width: 140px;
+}
+
+.payment-form__submit {
+  padding: 10px 16px;
+  border: none;
+  border-radius: var(--radius-card);
+  background-color: var(--color-primary);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.payment-form__submit:hover {
+  filter: brightness(1.1);
+}
+
+.payment-form__submit:active {
+  transform: scale(0.98);
+}

@@ -1,0 +1,148 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "title": "Наушники беспроводные SoundMax Pro",
+      "price": 7990,
+      "description": "Полноразмерные наушники с активным шумоподавлением и 30 часами автономной работы.",
+      "image": "/src/img/product-headphones.jpg"
+    },
+    {
+      "id": 2,
+      "title": "Клавиатура механическая TypeMaster K87",
+      "price": 5490,
+      "description": "Компактная механическая клавиатура 87 клавиш, свитчи с тактильным откликом, подсветка.",
+      "image": "/src/img/product-keyboard.jpg"
+    },
+    {
+      "id": 3,
+      "title": "Мышь игровая ClickForce X5",
+      "price": 3290,
+      "description": "Игровая мышь с сенсором 16000 dpi, шесть программируемых кнопок, RGB-подсветка.",
+      "image": "/src/img/product-mouse.jpg"
+    },
+    {
+      "id": 4,
+      "title": "Монитор UltraView 27\" QHD",
+      "price": 24990,
+      "description": "Монитор 27 дюймов, разрешение 2560x1440, IPS-матрица, частота 165 Гц.",
+      "image": "/src/img/product-monitor.jpg"
+    },
+    {
+      "id": 5,
+      "title": " SSD-накопитель FastDrive 1TB",
+      "price": 8990,
+      "description": "Твердотельный накопитель формата M.2 NVMe, скорость чтения до 3500 МБ/с.",
+      "image": "/src/img/product-ssd.jpg"
+    },
+    {
+      "id": 6,
+      "title": "Кофемашина HomeBar Espresso",
+      "price": 18990,
+      "description": "Компактная рожковая кофемашина с давлением 15 бар и капучинатором.",
+      "image": "/src/img/product-coffee.jpg"
+    },
+    {
+      "id": 7,
+      "title": "Рюкзак городской CityPack 20L",
+      "price": 3490,
+      "description": "Водонепроницаемый рюкзак с отделением для ноутбука 15,6 дюйма и USB-портом.",
+      "image": "/src/img/product-backpack.jpg"
+    },
+    {
+      "id": 8,
+      "title": "Умная лампа GlowSmart RGB",
+      "price": 2190,
+      "description": "Умная лампочка с 16 миллионами цветов, управляется со смартфона и голосом.",
+      "image": "/src/img/product-bulb.png"
+    },
+    {
+      "id": 9,
+      "title": "Веб-камера StreamCast 1080p",
+      "price": 4590,
+      "description": "Веб-камера Full HD с автофокусом, шумоподавляющим микрофоном и штативом.",
+      "image": "/src/img/product-webcam.jpg"
+    },
+    {
+      "id": 10,
+      "title": "Пауэрбанк EnergyCore 20000",
+      "price": 2990,
+      "description": "Внешний аккумулятор 20000 мАч с двумя USB-выходами и быстрой зарядкой 22,5 Вт.",
+      "image": "/src/img/product-powerbank.jpg"
+    }
+  ],
+  "cart_items": [
+    {
+      "id": 1,
+      "userId": 1,
+      "productId": 1,
+      "quantity": 2
+    },
+    {
+      "id": 2,
+      "userId": 2,
+      "productId": 1,
+      "quantity": 2
+    },
+    {
+      "id": 3,
+      "userId": 2,
+      "productId": 3,
+      "quantity": 4
+    },
+    {
+      "id": 4,
+      "userId": 2,
+      "productId": 2,
+      "quantity": 2
+    },
+    {
+      "id": 5,
+      "userId": 3,
+      "productId": 1,
+      "quantity": 1
+    },
+    {
+      "id": 6,
+      "userId": 2,
+      "productId": 4,
+      "quantity": 2
+    },
+    {
+      "id": 7,
+      "userId": 4,
+      "productId": 3,
+      "quantity": 1
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "email": "demo@example.com",
+      "name": "Demo",
+      "salt": "0eb1acd9c93c849ecf43ef06966e508f",
+      "passwordHash": "11f86572499583c89848a5aa6c68ed6dce0891a2b360b2423618c792afc66fd4e06e1eaec8bd5cc91b1f324ed3574cec27fc103fbcd0f082c592342b3b27349d"
+    },
+    {
+      "id": 2,
+      "email": "dmitriy.golovin.2001.03@mail.ru",
+      "name": "Дима",
+      "salt": "e3993831506ebb19d077c6dc5f0778e4",
+      "passwordHash": "909a79e28bd95963601fd9f64b6eec1094b4eaca58e880203347418d01d489cf4d4e1ccca84fedd72790bcfb0e61aa8aed45c171ac3c57fd0fa40359a4c5d25f"
+    },
+    {
+      "id": 3,
+      "email": "vischeck@example.com",
+      "name": "Тест",
+      "salt": "81074b1540e4fffb2cc37100350c9e2b",
+      "passwordHash": "9bd22f6a136beac3e621017757ebe5293ee83d0dcb13e7a198b6e1fad055c921c9ed87080b8dedd85bbc1d33e93ae088e2639e5baaaaeb0cc9b97dcda598940b"
+    },
+    {
+      "id": 4,
+      "email": "golovina-irina@inbox.ru",
+      "name": "Ира",
+      "salt": "a0f33fc3a5e1e42b10141620f0e0cdf4",
+      "passwordHash": "8309c90629bbca969220468c98c54fbf6c63095c6a63fb2610558658587f6dcdd9add81fcd0c00cdf2b406c808f2a2e3b1e774ab2b45d2c2bec64b4d9049756c"
+    }
+  ]
+}
